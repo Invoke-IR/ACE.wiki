@@ -58,7 +58,7 @@ function Invoke-AceWebRequest
             # Set the callback to check for null certificate and thumbprint matching.
             $WebRequest.ServerCertificateValidationCallback = {
         
-                $ThumbPrint = '87653AFA4975C6935628FB5802056D93C9304A51'
+                $ThumbPrint = 'ServerThumbPrint'
         
                 $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]$args[1]
                 
@@ -113,8 +113,8 @@ In order to ensure compatibility, ensure that all scripts are Python 2.7 with no
 try:
     header = {"content-type": "application/json", "X-API-Version":"1.0"}
     sessioncontext = ssl.SSLContext(ssl.PROTOCOL_SSLv23)
-    conn = httplib.HTTPSConnection(host='10.0.0.201', context=sessioncontext)
-    conn.request('POST', '/ace/result/b4a05ebc-852b-4b0f-a1c5-872ff801f4de', dumps(postdata), header)
+    conn = httplib.HTTPSConnection(host='ACE_Web_Server', context=sessioncontext)
+    conn.request('POST', '/scan/uri', dumps(postdata), header)
     response = conn.getresponse()
     data = response.read()
 except Exception as e:
