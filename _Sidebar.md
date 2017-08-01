@@ -1,4 +1,4 @@
-* Home
+* [Home](https://github.com/Invoke-IR/ACE/wiki)
 * Installation
 * Scripts
-* Enrichments
+* [Enrichments](https://github.com/Invoke-IR/ACE/wiki/Enrichments)
