@@ -1,7 +1,8 @@
 # Enrichment Overview
 ACE uses the [RabbitMQ](https://www.rabbitmq.com) messaging system to provide enrichment. For more information about RabbitMQ and a better understanding, they offer a great tutorial in numerous different languages ([RabbitMQ Tutorials](https://www.rabbitmq.com/getstarted.html)). ACE currently uses C# for RabbitMQ, so all code samples provided will be in C#. 
-
-[embed image]
+<p align="center">
+<img src="http://i.imgur.com/O3emlEz.png" align="center" width="750" height="466" />
+</p>
 This is an overview diagram of how data flows through RabbitMQ. The ACE Web Server forwards the messages to the ACE Exchange. Based on the specified Routing Key, the ACE Exchange routes the message to the proper queue, finally being picked up by either the FileWriter or SIEM consumer for analysis.
 
 
