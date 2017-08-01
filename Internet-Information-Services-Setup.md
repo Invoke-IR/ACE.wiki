@@ -1,4 +1,7 @@
+The core component of ACE is the Web Application (ACEWebService). One of the coolest things about the ACEWebService is that it is written in ASP.NET Core which means it can be run on any Operating System that supports ASP.NET Core (Windows, Linux, MacOS). Another cool feature is that it is a standalone executable, meaning it can be run simply by double clicking it. Currently, the standalone executable is configured to only listen locally (this is the recommendation), so if we want to expose it externally then we need some sort of host or proxy. This page will discuss using Microsoft Internet Information Services (IIS) to host the ACEWebService.
+
 # .NET Core
+First things first, we must make sure .NET Core is installed on our system. In many situations, .NET Core must be installed explicitly. If this is the case in your situation, the download and installation instructions can be found [here](https://www.microsoft.com/net/download/core#/runtime).
 
 # Creating a Site
 Once you have the IIS features and .NET Core installed, you can create your ACEWebService site. You can do this with PowerShell and the New-Website cmdlet.
