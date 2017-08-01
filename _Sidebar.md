@@ -1,3 +1,4 @@
 * Home
 * Installation
 * Scripts
+* Enrichments
