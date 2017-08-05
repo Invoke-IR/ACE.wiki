@@ -1,24 +1,34 @@
 ## Computer
-Computer objects represent systems that may be targeted by ACE Sweeps. Computers must be "discovered" and thus cannot be added directly. The Computer Controller allows for the enumeration of discovered computers individually and as a whole.
-### GET ace/computer
+The Computer Controller allows enumeration of Computer objects that have been populated via Discovery. Computer objects represent systems that may be targeted by ACE Sweeps. Computers must be "discovered" and thus cannot be added directly. 
+
+### GET
+#### GET ace/computer
 List computers that have been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L25)
-### GET ace/computer/{id}
+
+#### GET ace/computer/{id}
 Return a specific computer, specified by unique identifier, that has been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L21)
+
+
 ## Credential
-Credential objects are usernames and passwords to be used by ACE for authenticating with systems that are targeted by a sweep. Passwords are encrypted at rest and only decrypted in memory when used to authenticate.
-### GET ace/credential/delete/{id}
+The Credential Controller is used to manage endpoint credentials. Credential objects are usernames and passwords to be used by ACE for authenticating with systems that are targeted by a sweep. Passwords are encrypted at rest and only decrypted in memory when used to authenticate.
+
+### GET
+#### GET ace/credential/delete/{id}
 Delete a credential from the ACE database.
 
 Example: [Remove-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Remove-AceCredential.ps1)
-### GET ace/credential
+
+#### GET ace/credential
 List credentials in the ACE database.
 
 Example: [Get-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceCredential.ps1)
-### POST ace/credential
+
+### NEW
+#### POST ace/credential
 Add a credential to the ACE database. Added credentials must be passed in the following format:
 ```
 public class CredentialViewModel
@@ -31,7 +41,9 @@ public class CredentialViewModel
 ```
 
 Example: [New-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/New-AceCredential.ps1)
-### PUT ace/credential/{id}
+
+### Update
+#### PUT ace/credential/{id}
 Update a credential in the ACE database. The specific credential to update must be specified by it's unique identifier. The credential object must be passed in the following format:
 ```
 public class CredentialViewModel
@@ -44,8 +56,12 @@ public class CredentialViewModel
 ```
 
 Example: [Update-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Update-AceCredential.ps1)
+
+
 ## Discover
-### POST ace/discover/domain
+The Discover Controller is intended to enumerate endpoints to scan. Enumeration can be based on Active Directory or an array of systems (IP Addresses or Fully Qualified Host Names).
+
+#### POST ace/discover/domain
 ```
 public class DiscoveryActiveDirectoryViewModel
 {
@@ -55,7 +71,7 @@ public class DiscoveryActiveDirectoryViewModel
     public Guid CredentialId { get; set; }
 }
 ```
-### POST ace/discover/computerlist
+#### POST ace/discover/computerlist
 ```
 public class DiscoveryComputerListViewModel
 {
@@ -65,8 +81,15 @@ public class DiscoveryComputerListViewModel
     public Guid CredentialId { get; set; }
 }
 ```
+
+
 ## Result
-### POST ace/result/{scanId}
+The Result Controller receives and forwards scan results to the Enrichment Pipeline. The Result Controller is the only Controller that does not require API Key authentication.
+
+### POST ace/result/{sweepId}
+Scan results will be posted to the Result Controller with their unique Sweep Identifier.
+
+The required format of posted results is below:
 ```
 public class SweepResultViewModel
 {
@@ -89,7 +112,11 @@ public class SweepResultViewModel
     public string[] Data { get; set; }
 }
 ```
+
+
 ## Script
+The Script Controller is used to manage scripts that are intended to collect data from endpoints.
+
 ### GET ace/script/delete/{id}
 ### GET ace/script
 ### POST ace/script
@@ -109,6 +136,8 @@ public class FileViewModel
 }
 ```
 ## Sweep
+The Sweep Controller is used to task and manage data collection sweeps.
+
 ### GET ace/sweep
 ### GET ace/sweep/{id}
 ### POST ace/sweep
@@ -125,7 +154,9 @@ public class SweepExecutionViewModel
     public string Uri { get; set; }
 }
 ```
-## Users
+## User
+The User Controller is used to create and manage users for the ACE Web Application. Each new user is assigned an API Key, which must be used to authenticate future API requests. ACE is created with a default user named "Admin" with an API Key of d0bf91fa-9934-40ca-8cb9-5a1168546abc. As the Admin user's API Key is documented, it is recommended that the Admin user is used only to create a new user account before it is deleted. 
+
 ### GET ace/user/delete/{id}
 ### GET ace/user
 ### POST ace/user
