@@ -5,7 +5,7 @@ List computers that have been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L25)
 ### GET ace/computer/{id}
-Return a specific computer that has been enumerated by an ACE discovery.
+Return a specific computer, specified by unique identifier, that has been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L21)
 ## Credential
