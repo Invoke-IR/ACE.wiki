@@ -2,8 +2,12 @@
 Computer objects represent systems that may be targeted by ACE Sweeps. Computers must be "discovered" and thus cannot be added directly. The Computer Controller allows for the enumeration of discovered computers individually and as a whole.
 ### GET ace/computer
 List computers that have been enumerated by an ACE discovery.
+
+Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L25)
 ### GET ace/computer/{id}
 Return a specific computer that has been enumerated by an ACE discovery.
+
+Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L21)
 ## Credential
 Credential objects are usernames and passwords to be used by ACE for authenticating with systems that are targeted by a sweep. Passwords are encrypted at rest and only decrypted in memory when used to authenticate.
 ### GET ace/credential/delete/{id}
