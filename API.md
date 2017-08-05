@@ -38,19 +38,107 @@ public class CredentialViewModel
 ```
 ## Discover
 ### POST ace/discover/domain
+```
+public class DiscoveryActiveDirectoryViewModel
+{
+    [Required]
+    public string Domain { get; set; }
+    [Required]
+    public Guid CredentialId { get; set; }
+}
+```
 ### POST ace/discover/computerlist
+```
+public class DiscoveryComputerListViewModel
+{
+    [Required]
+    public string[] ComputerName { get; set; }
+    [Required]
+    public Guid CredentialId { get; set; }
+}
+```
 ## Result
 ### POST ace/result/{scanId}
+```
+public class SweepResultViewModel
+{
+    [Required]
+    public string ComputerName { get; set; }
+
+    [Required]
+    public string ScanType { get; set; }
+
+    [Required]
+    public string RoutingKey { get; set; }
+
+    [Required]
+    public string ResultDate { get; set; }
+
+    [Required]
+    public string ScanId { get; set; }
+
+    [Required]
+    public string[] Data { get; set; }
+}
+```
 ## Script
 ### GET ace/script/delete/{id}
 ### GET ace/script
 ### POST ace/script
+```
+public class FileViewModel
+{
+    [Required]
+    public string Name { get; set; }
+    [Required]
+    public byte[] Content { get; set; }
+    [Required]
+    public string[] Enrichment { get; set; }
+    [Required]
+    public string Output { get; set; }
+    [Required]
+    public string Language { get; set; }
+}
+```
 ## Sweep
 ### GET ace/sweep
 ### GET ace/sweep/{id}
 ### POST ace/sweep
+```
+public class SweepExecutionViewModel
+{
+    [Required]
+    public Guid[] ComputerId { get; set; }
+
+    [Required]
+    public Guid ScriptId { get; set; }
+
+    [Required]
+    public string Uri { get; set; }
+}
+```
 ## Users
 ### GET ace/user/delete/{id}
 ### GET ace/user
 ### POST ace/user
+```
+public class UserViewModel
+{
+    [Required]
+    public string UserName { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public bool IsAdmin { get; set; }
+}
+```
 ### PUT ace/user/{id}
+```
+public class UserViewModel
+{
+    [Required]
+    public string UserName { get; set; }
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public bool IsAdmin { get; set; }
+}
+```
