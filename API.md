@@ -1,4 +1,5 @@
 ## Computer
+Computer objects represent systems that may be targeted by ACE Sweeps. Computers must be "discovered" and thus cannot be added directly. The Computer Controller allows for the enumeration of discovered computers individually and as a whole.
 ### GET ace/computer
 List computers that have been enumerated by an ACE discovery.
 ### GET ace/computer/{id}
