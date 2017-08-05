@@ -12,8 +12,12 @@ Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Mana
 Credential objects are usernames and passwords to be used by ACE for authenticating with systems that are targeted by a sweep. Passwords are encrypted at rest and only decrypted in memory when used to authenticate.
 ### GET ace/credential/delete/{id}
 Delete a credential from the ACE database.
+
+Example: [Remove-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Remove-AceCredential.ps1)
 ### GET ace/credential
 List credentials in the ACE database.
+
+Example: [Get-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceCredential.ps1)
 ### POST ace/credential
 Add a credential to the ACE database. Added credentials must be passed in the following format:
 ```
@@ -25,6 +29,8 @@ public class CredentialViewModel
     public string Password { get; set; }
 }
 ```
+
+Example: [New-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/New-AceCredential.ps1)
 ### PUT ace/credential/{id}
 Update a credential in the ACE database. The specific credential to update must be specified by it's unique identifier. The credential object must be passed in the following format:
 ```
@@ -36,6 +42,8 @@ public class CredentialViewModel
     public string Password { get; set; }
 }
 ```
+
+Example: [Update-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Update-AceCredential.ps1)
 ## Discover
 ### POST ace/discover/domain
 ```
