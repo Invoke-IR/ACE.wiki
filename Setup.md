@@ -17,5 +17,9 @@ ACE relies on a backend MS SQL Server to store application data.
 <img src="http://i.imgur.com/4lmUuUi.gif" align="center" width="750" height="466" />
 </p>
 
+<p align="center">
+<img src="http://i.imgur.com/p3RVUZ6.gif" align="center" width="750" height="466" />
+</p>
+
 ## [Web Server](https://github.com/Invoke-IR/ACE/blob/master/ACE-Docker/New-AceWebsite.ps1)
 Once the RabbitMQ and SQL Server containers are provisioned, you are ready to build the ACE-WebService container. 
