@@ -20,12 +20,12 @@ The Credential Controller is used to manage endpoint credentials. Credential obj
 
 ### GET
 #### GET ace/credential/delete/{id}
-Delete a credential from the ACE database.
+Delete a credential.
 
 Example: [Remove-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Remove-AceCredential.ps1)
 
 #### GET ace/credential
-List credentials in the ACE database.
+List credentials.
 
 Example: [Get-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceCredential.ps1)
 
@@ -124,8 +124,15 @@ public class SweepResultViewModel
 The Script Controller is used to manage scripts that are intended to collect data from endpoints.
 
 ### GET ace/script/delete/{id}
+Delete a script.
+
 ### GET ace/script
+List scripts.
+
 ### POST ace/script
+Add a script so it can be executed against target computers.
+
+New scripts must follow the format below:
 ```
 public class FileViewModel
 {
@@ -145,11 +152,17 @@ public class FileViewModel
     public string Language { get; set; }
 }
 ```
+
+
 ## Sweep
 The Sweep Controller is used to task and manage data collection sweeps.
 
 ### GET ace/sweep
+List ACE sweeps.
+
 ### GET ace/sweep/{id}
+List an ACE sweep by unique identifier.
+
 ### POST ace/sweep
 ```
 public class SweepExecutionViewModel
@@ -164,6 +177,8 @@ public class SweepExecutionViewModel
     public string Uri { get; set; }
 }
 ```
+
+
 ## User
 The User Controller is used to create and manage users for the ACE Web Application. Each new user is assigned an API Key, which must be used to authenticate future API requests. ACE is created with a default user named "Admin" with an API Key of d0bf91fa-9934-40ca-8cb9-5a1168546abc. As the Admin user's API Key is documented, it is recommended that the Admin user is used only to create a new user account before it is deleted. 
 
