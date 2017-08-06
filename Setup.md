@@ -1,6 +1,6 @@
-ACE is mainly comprised of three parts: a messaging system, a database, and a web interface. These three parts have been made available as Docker Containers in the [ACE-Docker](https://github.com/Invoke-IR/ACE/tree/master/ACE-Docker) repository. For specific instructions on provisioning the ACE containers please see below.
+ACE is mainly comprised of three parts: a messaging system for handling result data, a database for storing ACE information, and a web interface to manage and task the platform. These three parts have been made available as Docker Containers in the [ACE-Docker](https://github.com/Invoke-IR/ACE/tree/master/ACE-Docker) repository. For specific instructions on provisioning the ACE containers please see below.
 
-## RabbitMQ
+## [RabbitMQ](https://hub.docker.com/_/rabbitmq/)
 RabbitMQ is a messaging system that serves as the enrichment and output backend for ACE. When scans are run, results are sent to the Web Service and which forwards each result to RabbitMQ for enrichment (Virus Total Hash Lookups) and/or Output (Flat Log File or a SIEM).
 
 Luckily, RabbitMQ provides a preconfigured [docker container](https://hub.docker.com/_/rabbitmq/) that can be built with minimal configuration.
