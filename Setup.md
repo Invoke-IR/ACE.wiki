@@ -14,7 +14,7 @@ docker run -d --hostname ace-rabbitmq --name ace-rabbit -e RABBITMQ_DEFAULT_USER
 ACE relies on a backend MS SQL Server to store application data. 
 
 <p align="center">
-<img src="http://imgur.com/C58Iwi4" align="center" width="750" height="466" />
+<img src="http://i.imgur.com/4lmUuUi.gif" align="center" width="750" height="466" />
 </p>
 
 ## [Web Server](https://github.com/Invoke-IR/ACE/blob/master/ACE-Docker/New-AceWebsite.ps1)
