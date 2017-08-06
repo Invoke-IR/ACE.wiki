@@ -13,7 +13,7 @@ docker run -d --hostname ace-rabbitmq --name ace-rabbit -e RABBITMQ_DEFAULT_USER
 ## [SQL Server](https://github.com/Invoke-IR/ACE/blob/master/ACE-Docker/New-AceDatabase.ps1)
 ACE relies on a backend MS SQL Server to store application data. 
 
-![New-AceDatabase](http://imgur.com/a/v4pvb)
+[New-AceDatabase](http://i.imgur.com/C58Iwi4.gifv)
 
 ## [Web Server](https://github.com/Invoke-IR/ACE/blob/master/ACE-Docker/New-AceWebsite.ps1)
 Once the RabbitMQ and SQL Server containers are provisioned, you are ready to build the ACE-WebService container. 
