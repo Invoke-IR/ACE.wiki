@@ -37,6 +37,7 @@ public class CredentialViewModel
 {
     [Required]
     public string UserName { get; set; }
+    
     [Required]
     public string Password { get; set; }
 }
@@ -52,6 +53,7 @@ public class CredentialViewModel
 {
     [Required]
     public string UserName { get; set; }
+
     [Required]
     public string Password { get; set; }
 }
@@ -69,6 +71,7 @@ public class DiscoveryActiveDirectoryViewModel
 {
     [Required]
     public string Domain { get; set; }
+
     [Required]
     public Guid CredentialId { get; set; }
 }
@@ -79,6 +82,7 @@ public class DiscoveryComputerListViewModel
 {
     [Required]
     public string[] ComputerName { get; set; }
+
     [Required]
     public Guid CredentialId { get; set; }
 }
@@ -127,12 +131,16 @@ public class FileViewModel
 {
     [Required]
     public string Name { get; set; }
+
     [Required]
     public byte[] Content { get; set; }
+
     [Required]
     public string[] Enrichment { get; set; }
+
     [Required]
     public string Output { get; set; }
+
     [Required]
     public string Language { get; set; }
 }
@@ -160,26 +168,42 @@ public class SweepExecutionViewModel
 The User Controller is used to create and manage users for the ACE Web Application. Each new user is assigned an API Key, which must be used to authenticate future API requests. ACE is created with a default user named "Admin" with an API Key of d0bf91fa-9934-40ca-8cb9-5a1168546abc. As the Admin user's API Key is documented, it is recommended that the Admin user is used only to create a new user account before it is deleted. 
 
 ### GET ace/user/delete/{id}
+Delete a user account.
+
 ### GET ace/user
+List user accounts.
+
 ### POST ace/user
+Add a new user account.
+
+User accounts must follow the format below:
 ```
 public class UserViewModel
 {
     [Required]
     public string UserName { get; set; }
+
     public string FirstName { get; set; }
+
     public string LastName { get; set; }
+
     public bool IsAdmin { get; set; }
 }
 ```
 ### PUT ace/user/{id}
+Update an existing user account. 
+
+User accounts must be submitted following the format shown below:
 ```
 public class UserViewModel
 {
     [Required]
     public string UserName { get; set; }
+
     public string FirstName { get; set; }
+
     public string LastName { get; set; }
+
     public bool IsAdmin { get; set; }
 }
 ```
