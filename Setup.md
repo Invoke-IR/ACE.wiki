@@ -10,6 +10,8 @@ To start the RabbitMQ docker container, run the command shown below (NOTE: a cus
 docker run -d --hostname ace-rabbitmq --name ace-rabbit -e RABBITMQ_DEFAULT_USER=[username] -e RABBITMQ_DEFAULT_PASS=[password] -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 ```
 
+The web component requires the data about the RabbitMQ server, specifically, the server's IP/Hostname, the username, and the password.
+
 ## [SQL Server](https://github.com/Invoke-IR/ACE/blob/master/ACE-Docker/New-AceDatabase.ps1)
 ACE relies on a backend MS SQL Server to store application data. 
 
