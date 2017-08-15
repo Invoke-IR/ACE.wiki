@@ -3,13 +3,12 @@ ACE management and tasking occurs through the web application's RESTful API. Thi
 ## Computer
 The Computer Controller allows enumeration of Computer objects that have been populated via Discovery. Computer objects represent systems that may be targeted by ACE Sweeps. Computers must be "discovered" and thus cannot be added directly. 
 
-### GET
-#### GET ace/computer
+### GET ace/computer
 List computers that have been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L25)
 
-#### GET ace/computer/{id}
+### GET ace/computer/{id}
 Return a specific computer, specified by unique identifier, that has been enumerated by an ACE discovery.
 
 Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceComputer.ps1#L21)
@@ -18,19 +17,17 @@ Example: [Get-AceComputer](https://github.com/Invoke-IR/ACE/blob/master/ACE-Mana
 ## Credential
 The Credential Controller is used to manage endpoint credentials. Credential objects are usernames and passwords to be used by ACE for authenticating with systems that are targeted by a sweep. Passwords are encrypted at rest and only decrypted in memory when used to authenticate.
 
-### GET
-#### GET ace/credential/delete/{id}
+### GET ace/credential/delete/{id}
 Delete a credential.
 
 Example: [Remove-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Remove-AceCredential.ps1)
 
-#### GET ace/credential
+### GET ace/credential
 List credentials.
 
 Example: [Get-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/Get-AceCredential.ps1)
 
-### NEW
-#### POST ace/credential
+### POST ace/credential
 Add a credential to the ACE database. Added credentials must be passed in the following format:
 ```
 public class CredentialViewModel
@@ -45,8 +42,7 @@ public class CredentialViewModel
 
 Example: [New-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE-Management/PS-ACE/Cmdlets/New-AceCredential.ps1)
 
-### Update
-#### PUT ace/credential/{id}
+### PUT ace/credential/{id}
 Update a credential in the ACE database. The specific credential to update must be specified by it's unique identifier. The credential object must be passed in the following format:
 ```
 public class CredentialViewModel
@@ -65,7 +61,7 @@ Example: [Update-AceCredential](https://github.com/Invoke-IR/ACE/blob/master/ACE
 ## Discover
 The Discover Controller is intended to enumerate endpoints to scan. Enumeration can be based on Active Directory or an array of systems (IP Addresses or Fully Qualified Host Names).
 
-#### POST ace/discover/domain
+### POST ace/discover/domain
 ```
 public class DiscoveryActiveDirectoryViewModel
 {
@@ -76,7 +72,7 @@ public class DiscoveryActiveDirectoryViewModel
     public Guid CredentialId { get; set; }
 }
 ```
-#### POST ace/discover/computerlist
+### POST ace/discover/computerlist
 ```
 public class DiscoveryComputerListViewModel
 {
