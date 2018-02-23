@@ -10,9 +10,11 @@ ACE is mainly comprised of three parts: a messaging system for handling result d
 * Identify the IP Address of both systems (Ubuntu and Windows 10)
 
 ## Docker
+ACE is composed of 3 services, RabbitMQ, MSSQL, and Nginx. ACE comes with a Docker image for each of these services. For more information about each Docker image please visit the individual image's page on Docker Hub:
 * [RabbitMQ](https://hub.docker.com/r/specterops/ace-rabbitmq/)
 * [SQL Server](https://hub.docker.com/r/specterops/ace-sql)
 * [Nginx](https://hub.docker.com/r/specterops/ace-nginx/)
 
+To streamline 
 ## Web Service
 
