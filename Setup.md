@@ -19,12 +19,11 @@ RabbitMQ Messaging System. ACE's enrichment pipeline is built on a robust messag
 #### [specterops/nginx](https://hub.docker.com/r/specterops/ace-nginx/)
 NGINX HTTP(S) Reverse Proxy. Proxy's access to the ACE Web Application and provides SSL Certificates for those connections.
 
-To streamline 
+### Running Docker Components
 1. Install Docker
 2. Install Docker Compose
 3. git clone https://github.com/Invoke-IR/ACE.git
 4. ./ACEWebService/ACE-Docker/start.sh
-5. 
  
 ## Web Service
 
