@@ -11,10 +11,20 @@ ACE is mainly comprised of three parts: a messaging system for handling result d
 
 ## Docker
 ACE is composed of 3 services, RabbitMQ, MSSQL, and Nginx. ACE comes with a Docker image for each of these services. For more information about each Docker image please visit the individual image's page on Docker Hub:
-* [RabbitMQ](https://hub.docker.com/r/specterops/ace-rabbitmq/)
-* [SQL Server](https://hub.docker.com/r/specterops/ace-sql)
-* [Nginx](https://hub.docker.com/r/specterops/ace-nginx/)
+### Components
+#### [specterops/rabbitmq](https://hub.docker.com/r/specterops/ace-rabbitmq/)
+MSSQL Server. This database provides a backend to keep track of all of the data ACE needs to do its job. This includes User, Credential, Computer, Script, and Schedules.
+#### [specterops/ace-sql](https://hub.docker.com/r/specterops/ace-sql)
+RabbitMQ Messaging System. ACE's enrichment pipeline is built on a robust messaging system that guides each scan result through data enrichments, like Virus Total hash lookups, all the way to ingestion into a SIEM.
+#### [specterops/nginx](https://hub.docker.com/r/specterops/ace-nginx/)
+NGINX HTTP(S) Reverse Proxy. Proxy's access to the ACE Web Application and provides SSL Certificates for those connections.
 
 To streamline 
+1. Install Docker
+2. Install Docker Compose
+3. git clone https://github.com/Invoke-IR/ACE.git
+4. ./ACEWebService/ACE-Docker/start.sh
+5. 
+ 
 ## Web Service
 
