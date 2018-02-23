@@ -2,9 +2,13 @@ ACE is mainly comprised of three parts: a messaging system for handling result d
 
 ## Generic Setup
 ### Requirements
+Operating System
 * Ubuntu 14.04 (Server or Desktop)
   * 4 GB RAM
 * Windows 10
+
+Application
+* Git
 
 ### First Steps
 * Identify the IP Address of both systems (Ubuntu and Windows 10)
